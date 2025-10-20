@@ -346,6 +346,106 @@ if (userSection) {
             }
         });
     }
+
+    // =======================================================
+    // CÓDIGO DA FUNCIONALIDADE DA LISTA DE DESEJOS
+    // =======================================================
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const removeAllButton = document.getElementById('removeAllButton');
+    const searchInput = document.getElementById('searchInput');
+    const itemsList = document.getElementById('itemsList');
+
+    if (itemsList) {
+        
+        // 1. FUNCIONALIDADE "SELECIONAR TUDO"
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', () => {
+                const currentCheckboxes = updateCheckboxes();
+                currentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = selectAllCheckbox.checked;
+                });
+            });
+        }
+        
+        // Listener para checkboxes individuais (usando DELEGAÇÃO DE EVENTOS no container)
+        itemsList.addEventListener('change', (e) => {
+            if (e.target.classList.contains('item-checkbox')) {
+                updateSelectAllStatus();
+            }
+        });
+
+        // ==========================================================
+    // 2. FUNCIONALIDADE "REMOVER SELECIONADOS" (LÓGICA ALTERADA)
+    // ==========================================================
+    if (removeAllButton) {
+        removeAllButton.addEventListener('click', () => {
+            // Seleciona APENAS os checkboxes que estão marcados (checked)
+            const selectedItems = document.querySelectorAll('.wishlist-item .item-checkbox:checked');
+            
+            if (selectedItems.length === 0) {
+                alert('Nenhum item foi selecionado para remoção.');
+                return;
+            }
+            
+            const confirmed = confirm(`Tem certeza que deseja remover os ${selectedItems.length} item(ns) selecionado(s)?`);
+            
+            if (confirmed) {
+                // Itera sobre os checkboxes selecionados e remove o item pai
+                selectedItems.forEach(checkbox => {
+                    const item = checkbox.closest('.wishlist-item');
+                    item.remove();
+                });
+
+                // Atualiza o estado do 'Selecionar Tudo' e verifica se a lista ficou vazia
+                updateSelectAllStatus(); 
+                
+                if (document.querySelectorAll('.wishlist-item').length === 0) {
+                    itemsList.innerHTML = '<p style="text-align:center; color:#b3b3b3; padding: 20px;">Sua lista de desejos está vazia.</p>';
+                }
+            }
+        });
+    }
+
+    // 3. FUNCIONALIDADE "REMOVER ITEM INDIVIDUAL" e "ADICIONAR AO CARRINHO" (MANTENHA)
+    itemsList.addEventListener('click', (e) => {
+        const button = e.target.closest('.action-button');
+        if (!button) return; 
+
+        const item = button.closest('.wishlist-item');
+        const title = item.getAttribute('data-title');
+
+        if (button.classList.contains('remove-item-button')) {
+            if (confirm(`Tem certeza que deseja remover "${title}" da lista?`)) {
+                item.remove();
+                updateSelectAllStatus(); 
+                
+                if (document.querySelectorAll('.wishlist-item').length === 0) {
+                    itemsList.innerHTML = '<p style="text-align:center; color:#b3b3b3; padding: 20px;">Sua lista de desejos está vazia.</p>';
+                }
+            }
+        } else if (button.classList.contains('add-to-cart-button')) {
+            alert(`"${title}" adicionado ao carrinho!`);
+        }
+    });
+
+        // 4. FUNCIONALIDADE PESQUISA/FILTRO
+        if (searchInput) {
+            searchInput.addEventListener('keyup', () => {
+                const query = searchInput.value.toLowerCase();
+                document.querySelectorAll('.wishlist-item').forEach(item => {
+                    const title = item.getAttribute('data-title').toLowerCase();
+                    if (title.includes(query)) {
+                        item.style.display = 'flex'; 
+                    } else {
+                        item.style.display = 'none'; 
+                    }
+                });
+            });
+        }
+        
+        // Chama a função inicial para o caso de a lista começar vazia
+        updateSelectAllStatus();
+    }
 }
 
 });

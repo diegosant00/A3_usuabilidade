@@ -851,3 +851,218 @@ body.login-page-body {
 .profile-dropdown {
     margin-top: 0; /* Garante que não há margem no topo */
 }
+
+/*Estilo para a pagina de LISTA DE DESEJO
+
+/* Variáveis de Cor (Mantenha este bloco no topo do seu style.css) */
+:root {
+    --color-background-dark: #1e1e1e;
+    --color-header-dark: #222222; 
+    --color-card-dark: #333333;
+    --color-controls-bar: #4a4a4a; /* Cinza da barra de controles */
+    --color-text-light: #ffffff;
+    --color-text-faint: #b3b3b3;
+    --color-accent-red: #cc0000; /* Vermelho da capa/nome */
+    --color-button-blue: #007bff;
+    --color-hover-blue: #0056b3;
+    --color-hover-red: #a30000;
+    --color-price: #cccccc;
+    --color-search-bg: #292929;
+}
+
+/* Certifique-se de que o main ainda tem padding-top para evitar que o header o cubra */
+/* main { padding-top: 55px; } */ 
+
+/* --- LISTA DE DESEJOS GERAL --- */
+.wishlist-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- BARRA DE CONTROLES (TOPO DA LISTA) --- */
+.controls-bar {
+    /* LAYOUT: Alinha todos os elementos em uma ÚNICA linha horizontal (Flexbox) */
+    display: flex; 
+    align-items: center;
+    background-color: var(--color-controls-bar); 
+    padding: 10px 15px; /* Padding interno */
+    border-radius: 5px;
+    margin-bottom: 20px;
+    gap: 15px; /* Espaço entre os elementos */
+}
+
+/* Checkbox e Label "Selecionar Tudo" */
+.select-all-label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-text-light);
+    flex-shrink: 0; /* Não deixa encolher */
+}
+
+/* Campo de Pesquisa ("Procurar na lista") */
+.search-box {
+    flex-grow: 1; /* Ocupa a maior parte do espaço disponível */
+    position: relative;
+    max-width: 300px; 
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #666; 
+    border-radius: 3px;
+    background-color: var(--color-search-bg);
+    color: var(--color-text-light);
+    font-size: 13px;
+    outline: none;
+}
+
+.remove-all-button {
+    /* O botão aparece com fundo escuro/cinza claro e texto branco, alinhado à direita */
+    background-color: var(--color-controls-bar);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0,2;
+}
+
+.remove-all-button:hover {
+    background-color: var(--color-hover-red); 
+}
+
+/* Customização do Checkbox (Square Look) */
+input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--color-text-faint); 
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: var(--color-controls-bar); /* Fundo igual ao da barra de controle */
+    position: relative;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+input[type="checkbox"]:checked::before {
+    /* O ponto/círculo de marcação */
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-text-light);
+    border-radius: 50%; /* Faz um círculo */
+}
+
+
+/* --- ESTILO DOS ITENS DA LISTA --- */
+.wishlist-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-card-dark); /* #333333 */
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    gap: 20px; 
+}
+
+/* Container Vermelho (Capa/Nome Esquerdo) */
+.item-card-left {
+    /* Reintroduz a caixa vermelha de capa/nome */
+    width: 180px; /* Largura ajustada para o protótipo */
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    background-color: var(--color-accent-red); /* Vermelho */
+    padding: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Se houver texto diretamente em <p> dentro de item-card-left */
+.item-card-left p {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+    color: var(--color-text-light);
+}
+
+/* Estrutura do Meio (Nome, Preço) */
+.item-card-right {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.item-title-main {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    color: var(--color-text-light);
+}
+
+.item-price {
+    font-size: 14px; 
+    font-weight: normal; /* Sem negrito para o preço, como no protótipo */
+    color: var(--color-text-faint); /* Cor mais sutil para o preço */
+    margin: 0;
+}
+
+/* Ações (Botões Carrinho e Remover) */
+.item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 90px; /* Largura dos botões */
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.action-button {
+    padding: 6px 10px; 
+    font-size: 13px;
+    width: 100%;
+    border: none;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-button {
+    background-color: var(--color-button-blue);
+    color: var(--color-text-light);
+}
+
+.add-to-cart-button:hover {
+    background-color: var(--color-hover-blue);
+}
+
+.remove-item-button {
+    background-color: var(--color-controls-bar);
+    color: var(--color-text-light);
+}
+
+.remove-item-button:hover {
+    background-color: var(--color-hover-red);
+}
